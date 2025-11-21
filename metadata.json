@@ -1,0 +1,5 @@
+{
+  "name": "FleetEdge Inventory Calendar",
+  "description": "A vehicle inventory management calendar supporting weekly/monthly views, filtering, and occupancy tracking based on PRD specifications.",
+  "requestFramePermissions": []
+}
