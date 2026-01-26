@@ -35,7 +35,7 @@ export const getMonthEnd = (date: Date): Date => {
 export const getStatusColor = (available: number, total: number): string => {
   if (available <= 0) return 'bg-red-400 text-white border-red-500'; // Red: Full/Overbooked
   
-  const ratio = available / total;
+  const ratio = total > 0 ? available / total : 0;
   
   // PRD Logic Interpretation:
   // Red: Available <= 0
@@ -49,9 +49,14 @@ export const getStatusColor = (available: number, total: number): string => {
 // Mock Data Generator
 export const generateMockInventory = (dateStr: string): DailyStats => {
   const total = Math.floor(Math.random() * 15) + 5; // 5 to 20 cars
-  const booked = Math.floor(Math.random() * total); 
-  const partialBooked = Math.floor(Math.random() * 3);
-  const available = total - booked; // Simplified for mock
+  
+  // Randomly generate booked count (0 to total)
+  const booked = Math.floor(Math.random() * (total + 1)); 
+  
+  // Partial booked must be a subset of booked (logical constraint)
+  const partialBooked = Math.floor(Math.random() * (Math.min(booked, 5) + 1));
+  
+  const available = total - booked; 
 
   return {
     date: dateStr,

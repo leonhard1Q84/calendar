@@ -46,7 +46,7 @@ const App: React.FC = () => {
              <button onClick={() => setSidebarOpen(!sidebarOpen)} className="text-gray-500 hover:text-gray-700">
                 <Menu size={24} />
              </button>
-             <h1 className="text-xl font-semibold text-gray-800">Vehicle Scheduling Calendar</h1>
+             <h1 className="text-xl font-semibold text-gray-800">利用率日历</h1>
           </div>
           <div className="flex items-center gap-4">
              <div className="w-8 h-8 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold">
